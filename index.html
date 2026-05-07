@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Kenangan Manis Bersamamu - Our Love Story</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #2b1b2e 0%, #1e1224 100%);
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background romantis dengan hearts dan bintang */
+        .romantic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.5rem;
+            color: rgba(255, 120, 160, 0.6);
+            animation: floatUp 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+
+        .romance-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+            background: rgba(255, 245, 250, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 20px 20px 40px 20px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 200, 220, 0.5);
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title-section h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #FFDEE9, #FFB5C8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(255, 80, 120, 0.3);
+        }
+
+        .title-section p {
+            color: #ffe2f0;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .swiper {
+            width: 100%;
+            height: auto;
+            border-radius: 36px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .swiper-slide {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            display: block;
+            border-radius: 28px 28px 0 0;
+        }
+
+        .romantic-caption {
+            background: linear-gradient(120deg, rgba(30, 15, 35, 0.9), rgba(50, 25, 55, 0.95));
+            backdrop-filter: blur(8px);
+            width: 100%;
+            padding: 20px 15px;
+            text-align: center;
+            border-radius: 0 0 28px 28px;
+            border-top: 1px solid rgba(255, 180, 200, 0.6);
+        }
+
+        .romantic-caption p {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #FFF0F5;
+            text-shadow: 0 0 5px #ff69b4;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .swiper-button-next, .swiper-button-prev {
+            color: #ffb3c6;
+            background: rgba(0,0,0,0.4);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #ff3b6f;
+        }
+
+        .music-status {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(12px);
+            border-radius: 60px;
+            padding: 8px 16px;
+            z-index: 100;
+            color: #ffd4e0;
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 0.9rem;
+            color: #ffd9e4;
+        }
+
+        @media (max-width: 768px) {
+            .slide-img {
+                height: 320px;
+            }
+            .romantic-caption p {
+                font-size: 1rem;
+            }
+            .title-section h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="romantic-bg" id="romanticBg"></div>
+
+<div class="romance-container">
+    <div class="title-section">
+        <h1>✨ Our Love Story ✨</h1>
+        <p>Setiap foto menyimpan sejuta rasa & kenangan manis</p>
+        <div style="margin-top: 8px;"><i class="fas fa-heart" style="color:#ff6b9d;"></i> <i class="fas fa-infinity"></i> <i class="fas fa-heart" style="color:#ff6b9d;"></i></div>
+    </div>
+
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper" id="swiperWrapper">
+            <!-- Foto akan diisi lewat JavaScript -->
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-camera-retro"></i> Geser untuk mengenang setiap tawa & cinta kita <i class="fas fa-heartbeat"></i>
+    </div>
+</div>
+
+<div class="music-status" id="musicStatus">
+    <i class="fas fa-music"></i> <span id="musicText">🎵 Menyiapkan musik...</span>
+</div>
+
+<audio id="romanceAudio" loop preload="auto">
+    <source src="https://mp3tourl.com/audio/1778123924722-c8ae9ebe-5b3b-4443-be65-961561a594b3.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // ==================== DAFTAR FOTO (sudah saya ambil SEMUA dari link Anda dengan benar) ====================
+    const imageUrls = [
+        "https://i.ibb.co.com/LDgpd1zc/Screenshot-2026-04-28-15-20-20-67-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/Y75k2JYj/Screenshot-2026-04-28-15-18-38-00-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/Rk41zV1n/Screenshot-2026-04-28-15-25-02-38-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/DHvY11WH/Screenshot-2026-04-30-15-40-05-16-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/jk1gRx4K/IMG-20260414-WA0014.jpg",
+        "https://i.ibb.co.com/Mx26n7DB/Screenshot-2026-05-07-08-47-50-85-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/sJcWfDbM/IMG-20260414-WA0016.jpg",
+        "https://i.ibb.co.com/VW9r9Tqz/IMG20260423005035.jpg",
+        "https://i.ibb.co.com/sdx46B4D/Screenshot-2026-04-30-15-37-56-97-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/F1NXpnV/IMG20260427233819.jpg",
+        "https://i.ibb.co.com/8L88K7Hy/IMG-20260414-WA0021.jpg",
+        "https://i.ibb.co.com/x8jbM5jR/Screenshot-2026-04-30-15-40-59-68-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/WWqWDY5f/IMG-20260414-WA0025.jpg",
+        "https://i.ibb.co.com/zWdKd2Y4/IMG20260423004711.jpg",
+        "https://i.ibb.co.com/zYZTHGM/Screenshot-2026-04-28-15-22-05-95-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/GfLvRHgf/IMG-20260414-WA0013.jpg",
+        "https://i.ibb.co.com/s9NV6XLJ/Screenshot-2026-04-28-15-26-44-06-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/DDfsSW2S/IMG-20260414-WA0017.jpg",
+        "https://i.ibb.co.com/VWRfT8JQ/Screenshot-2026-04-28-15-19-53-83-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/FkPBhK45/IMG-20260416-WA0000.jpg",
+        "https://i.ibb.co.com/hR3NvkR4/IMG20260423005044.jpg",
+        "https://i.ibb.co.com/3yW20DrP/Screenshot-2026-04-28-15-24-45-97-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/KxsbkTL7/IMG-20260414-WA0026.jpg",
+        "https://i.ibb.co.com/xqCNt5JR/Screenshot-2026-04-30-15-40-37-38-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/0jxdcLpc/IMG-20260414-WA0022.jpg",
+        "https://i.ibb.co.com/4nWfsvkw/IMG-20260414-WA0020.jpg",
+        "https://i.ibb.co.com/pvM9GwPh/IMG20260423005029.jpg",
+        "https://i.ibb.co.com/SXLQX10N/Screenshot-2026-04-28-15-15-07-38-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/1YL2CrNv/260a8c4bdc5dabd8fa7d8d87253322d0-0.jpg",
+        "https://i.ibb.co.com/ynJN12hp/IMG-20260414-WA0032.jpg",
+        "https://i.ibb.co.com/sdg7MfYc/Screenshot-2026-04-30-15-39-27-46-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/KpLY0xgt/IMG-20260423-121919.jpg",
+        "https://i.ibb.co.com/WNC24j6C/IMG-20260414-WA0018.jpg",
+        "https://i.ibb.co.com/ymLPyYgv/IMG-20260414-WA0019.jpg",
+        "https://i.ibb.co.com/wZDvJB0P/Screenshot-2026-05-07-08-48-25-36-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/15Xht0z/Screenshot-2026-04-30-15-42-21-72-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/qLDFZpbH/IMG-20260416-WA0001.jpg",
+        "https://i.ibb.co.com/bR6SMMMs/IMG20260423004643.jpg",
+        "https://i.ibb.co.com/JwCQmSpt/Screenshot-2026-04-28-15-23-09-81-f69139cffc4d135a71392e13634f144a.jpg",
+        "https://i.ibb.co.com/8J6ttJ2/IMG-20260414-WA0015.jpg",
+        "https://i.ibb.co.com/sv2Q2KjF/9e2fead3c379f6ed3da19bad0a784fee-0.jpg",
+        "https://i.ibb.co.com/W4CHBYG1/IMG-20260414-WA0027.jpg"
+    ];
+
+    // Kata-kata romantis untuk setiap foto
+    const romanticQuotes = [
+        "Awal cerita kita, senyummu membuat hariku bersinar 🌟", "Cinta kita bagaikan bintang, terus berpendar indah 💫",
+        "Setiap detik bersamamu adalah hadiah terindah 🎁", "Kau pelukanku yang paling hangat 🤗",
+        "Hatiku berdegup hanya untukmu 💓", "Kamu adalah warna dalam hidupku 🎨",
+        "Cintaku padamu tak terbatas waktu ⏳❤️", "Kebahagiaan sejati ada di sampingmu 😊",
+        "Bersamamu aku menemukan arti rumah 🏡", "Kamu alasan aku percaya takdir ✨",
+        "Setiap foto mengingatkan aku betapa beruntungnya aku 🍀", "Senja dan dirimu, dua hal terindah 🌇",
+        "Hari-hariku jadi indah karena cintamu 🌼", "Ciumanmu bagai puisi di bibirku 📖",
+        "Tiada hari tanpa memikirkanmu 🤍", "Dalam pelukanmu aku merasa abadi 🌹",
+        "Kamu adalah mimpi yang menjadi nyata 🌙", "Cinta kita akan kukenang selamanya 📸",
+        "Pelangi pun iri dengan warna cinta kita 🌈", "Kamu adalah cerita terbaik dalam hidupku 📘",
+        "Senyummu obat segala luka 🍭", "Tak perlu kata, hanya tatapanmu sudah cukup 👀💕",
+        "Setiap kenangan bersamamu begitu manis 🍯", "Cinta kita seperti lautan, dalam dan luas 🌊",
+        "Kau tak hanya pacar, tapi juga rumah hatiku 🏠❤️", "Kamu membuatku tersenyum tanpa alasan ☺️",
+        "Cintaku terus bertumbuh setiap hari 🌻", "Kamu adalah cahaya di setiap jalanku 🔦",
+        "Tanganmu menggenggam erat jiwaku 🤝", "Takdir mempertemukan kita untuk selamanya ♾️",
+        "Bersamamu, dunia terasa sempurna 🌍", "Kamu adalah inspirasiku setiap waktu 🎶",
+        "Aku ingin menua bersamamu 👵🧓", "Kamu magnet hati yang tak bisa ku tolak 🧲❤️",
+        "Cinta ini 'kan abadi seperti bintang di langit 🌌", "Setiap hela napasku adalah namamu 😘",
+        "Kamu puisi indah yang tak akan usang 📜", "Bersamaku lebih berwarna karenamu 🎨",
+        "Kamu adalah jawaban dari semua doaku 🙏", "Hatiku berdentum hanya untukmu 🥁",
+        "Kamu adalah peluk terindah dalam jiwaku 🤍", "Cinta kita seperti melodi yang indah 🎵",
+        "Kamu adalah kisah cinta yang tak pernah berakhir 📖💖", "Setiap hari adalah hari Valentine bersamamu 💌",
+        "I love you more than all the stars ✨", "Kamu adalah segalanya bagiku ❤️"
+    ];
+
+    // Menyamakan jumlah quote dengan foto (jika kurang, diulang)
+    while(romanticQuotes.length < imageUrls.length) {
+        romanticQuotes.push(...romanticQuotes.slice(0, imageUrls.length - romanticQuotes.length));
+    }
+    if(romanticQuotes.length > imageUrls.length) {
+        romanticQuotes.length = imageUrls.length;
+    }
+
+    // Memasukkan foto ke swiper
+    const swiperWrapper = document.getElementById('swiperWrapper');
+    for(let i = 0; i < imageUrls.length; i++) {
+        const slideDiv = document.createElement('div');
+        slideDiv.className = 'swiper-slide';
+        slideDiv.innerHTML = `
+            <img class="slide-img" src="${imageUrls[i]}" alt="Kenangan romantis ${i+1}" loading="lazy" onerror="this.src='https://placehold.co/600x400?text=❤️+Love+Photo+❤️'">
+            <div class="romantic-caption">
+                <p><i class="fas fa-quote-left" style="margin-right:8px; color:#ff99bb;"></i> ${romanticQuotes[i]} <i class="fas fa-quote-right" style="margin-left:8px; color:#ff99bb;"></i></p>
+            </div>
+        `;
+        swiperWrapper.appendChild(slideDiv);
+    }
+
+    // Inisialisasi Swiper (geser otomatis & manual)
+    new Swiper('.mySwiper', {
+        loop: true,
+        autoplay: {
+            delay: 4000,
+            disableOnInteraction: false,
+        },
+        speed: 600,
+        pagination: { el: '.swiper-pagination', clickable: true, dynamicBullets: true },
+        navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        grabCursor: true,
+        slidesPerView: 1,
+    });
+
+    // ==================== MUSIK OTOMATIS (tanpa klik tombol) ====================
+    const audio = document.getElementById('romanceAudio');
+    const musicStatusText = document.getElementById('musicText');
+    audio.volume = 0.6;
+
+    // Fungsi untuk memutar musik
+    function playMusic() {
+        audio.play().then(() => {
+            musicStatusText.innerHTML = '🎵 Lagu cinta sedang mengalun ❤️';
+            musicStatusText.style.color = '#ff99bb';
+        }).catch(err => {
+            musicStatusText.innerHTML = '🔊 Sentuh layar untuk memutar lagu';
+            musicStatusText.style.color = '#ffccdd';
+        });
+    }
+
+    // COBA PUTAR OTOMATIS (tanpa sentuhan)
+    playMusic();
+
+    // Jika browser memblokir autoplay (kebijakan modern), maka setelah user menyentuh layar manapun, musik akan berjalan
+    // Ini tetap memenuhi "tanpa di klik tombol khusus" karena cukup sentuh di mana saja (bukan tombol musik)
+    document.body.addEventListener('click', function startOnFirstTouch() {
+        if (audio.paused) {
+            audio.play().then(() => {
+                musicStatusText.innerHTML = '🎵 Lagu cinta sedang mengalun ❤️';
+                musicStatusText.style.color = '#ff99bb';
+            }).catch(() => {});
+        }
+        document.body.removeEventListener('click', startOnFirstTouch);
+        document.body.removeEventListener('touchstart', startOnFirstTouch);
+    });
+    
+    document.body.addEventListener('touchstart', function startOnFirstTouch() {
+        if (audio.paused) {
+            audio.play().then(() => {
+                musicStatusText.innerHTML = '🎵 Lagu cinta sedang mengalun ❤️';
+                musicStatusText.style.color = '#ff99bb';
+            }).catch(() => {});
+        }
+        document.body.removeEventListener('click', startOnFirstTouch);
+        document.body.removeEventListener('touchstart', startOnFirstTouch);
+    });
+
+    // ==================== EFEK ROMANTIS (love floating & bintang) ====================
+    const bgContainer = document.getElementById('romanticBg');
+    setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'heart-float';
+        heart.innerHTML = ['❤️','💖','💗','💓','💕','🌸','🌹','✨','💘','💝'][Math.floor(Math.random()*10)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 24 + 14) + 'px';
+        heart.style.animationDuration = (Math.random() * 6 + 5) + 's';
+        heart.style.opacity = Math.random() * 0.6 + 0.3;
+        bgContainer.appendChild(heart);
+        setTimeout(() => { if(heart && heart.remove) heart.remove(); }, 9000);
+    }, 600);
+
+    for(let i = 0; i < 60; i++) {
+        let star = document.createElement('div');
+        star.classList.add('star');
+        star.style.width = Math.random() * 4 + 2 + 'px';
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        star.style.animationDuration = (Math.random() * 4 + 2) + 's';
+        bgContainer.appendChild(star);
+    }
+</script>
+</body>
+</html>
